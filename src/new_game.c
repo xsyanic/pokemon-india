@@ -130,9 +130,22 @@ static void ClearFrontierRecord(void)
     gSaveBlock2Ptr->frontier.opponentNames[1][0] = EOS;
 }
 
-static void WarpToTruck(void)
+/*static void WarpToTruck(void)
 {
     SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
+    WarpIntoMap();
+}*/
+
+// [Prathvii: Changed WarpToTruck to warp to Brendans House bed]
+static void WarpToTruck(void)
+{
+    SetWarpDestination(
+        MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F),
+        MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F),
+        WARP_ID_NONE,
+        1,
+        4
+    );
     WarpIntoMap();
 }
 
