@@ -1177,6 +1177,11 @@ void CB2_InitCopyrightScreenAfterTitleScreen(void)
 
 void Task_Scene1_Load(u8 taskId)
 {
+    // [Prathvii: Load Scene 3 Directly, skipping Scene 1 & 2]
+    gIntroFrameCounter = 0;
+    gTasks[taskId].func = Task_Scene3_Load;
+
+    /* [Prathvii: rest of the damn code for Scene 1, which is now unused]
     SetVBlankCallback(NULL);
     sIntroCharacterGender = MOD(Random(), GENDER_COUNT);
     IntroResetGpuRegs();
@@ -1212,10 +1217,12 @@ void Task_Scene1_Load(u8 taskId)
     CpuCopy16(&gPlttBufferUnfaded[OBJ_PLTT_ID(0)], &gPlttBufferUnfaded[OBJ_PLTT_ID( 9) + 6], PLTT_SIZEOF(16 - 6));
     CreateGameFreakLogoSprites(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, 0);
     gTasks[taskId].sBigDropSpriteId = CreateWaterDrop(236, -14, 0x200, 1, 0x78, FALSE);
-    gTasks[taskId].func = Task_Scene1_FadeIn;
+    gTasks[taskId].func = Task_Scene1_FadeIn;*/
 }
 
-static void Task_Scene1_FadeIn(u8 taskId)
+// [Prathvii: Unused Function after removal of Scene 1 & 2]
+//static void Task_Scene1_FadeIn(u8 taskId)
+static void __attribute__((unused)) Task_Scene1_FadeIn(u8 taskId)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     SetVBlankCallback(VBlankCB_Intro);
@@ -3306,7 +3313,9 @@ static void SpriteCB_GameFreakLogo(struct Sprite *sprite)
     }
 }
 
-static u8 CreateGameFreakLogoSprites(s16 x, s16 y, s16 unused)
+// [Prathvii: Unused Function after removal of Scene 1 & 2]
+//static u8 CreateGameFreakLogoSprites(s16 x, s16 y, s16 unused)
+static u8 __attribute__((unused)) CreateGameFreakLogoSprites(s16 x, s16 y, s16 unused)
 {
     u16 i;
     u8 spriteId;
